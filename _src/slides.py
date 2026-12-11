@@ -4,6 +4,7 @@
   meta.json   — slug, title, short, lead, order; "placeholder": "текст" — колоды ещё нет, будет заглушка
   data.json, host.json, files/, shots/ — колода на движке лекций курса, см. lecture.py:
               каждый слайд — своя страница, под слайдом промпты, файлы и подсказки.
+  static/     — готовая HTML-колода с материалами, копируется без пересборки.
 Отдельная строка в списке — "upcoming" в slides/_list.json: то, что будет не слайдами (например, сайт).
 Вызывается из build.py: slides.build(OUT, head, top, foot).
 """
@@ -87,7 +88,10 @@ def build(out, head, top, foot):
     lecture.copy_fonts(out / "assets" / "fonts")
     for m in ds:
         d = root / m["slug"]
-        if lecture.is_lecture(m["dir"]):
+        static = m["dir"] / "static"
+        if (static / "index.html").is_file():
+            shutil.copytree(static, d)
+        elif lecture.is_lecture(m["dir"]):
             n = lecture.build(m["dir"], d, "../../assets/fonts/", hub="../index.html")
             print(f"  {m['slug']}: {n} слайдов")
         else:
