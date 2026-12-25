@@ -193,6 +193,7 @@
 
   const B = {
     p: v => `<p class="sl-body">${md(v)}</p>`,
+    prompt: name => promptHTML(name),
     lead: v => `<p class="sl-lead">${md(v)}</p>`,
     label: v => `<span class="x-lbl">${md(v)}</span>`,
     cap: v => `<p class="sl-caption">${md(v)}</p>`,
