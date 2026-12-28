@@ -318,6 +318,10 @@ def page_chasik(ch, chs):
     if length := recording_length(ch):
         metadata.append(f"Запись {length}")
     metadata.append(f"Читать {mins} {plural(mins, 'минуту', 'минуты', 'минут')}")
+    recording_note = ch.get("recordingNote") or (
+        "Запись открывается в Dion — нужно войти в свой аккаунт. "
+        "Жёлтое время рядом с темой открывает запись на этой минуте."
+    )
     dial_caption = "Кружки отмечают темы. Номер темы открывает запись с этого места."
     if ch.get("durationSec"):
         dial_caption = "Синяя дуга показывает время записи в пределах часа. " + dial_caption
@@ -341,7 +345,7 @@ def page_chasik(ch, chs):
     <h1>{e(ch['title'])}</h1>
     <p class="meta">{e(' · '.join(metadata))}</p>
     <div class="actions">{btn_video(ch)}{materials}</div>
-    <p class="note">Запись открывается в Dion — нужно войти в свой аккаунт. Жёлтое время рядом с темой открывает запись на этой минуте.</p>
+    <p class="note">{e(recording_note)}</p>
   </header>
 
   <section class="block summary measure"><h2>Коротко</h2>{summary}</section>
